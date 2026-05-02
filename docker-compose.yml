@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  whisper-stt:
+    build: .
+    ports:
+      - "8881:8881"
+    environment:
+      - WHISPER_MODEL=base
+      - WHISPER_DEVICE=cpu
+      - WHISPER_COMPUTE_TYPE=int8
+      - WHISPER_MAX_CONCURRENT=2
+    restart: unless-stopped

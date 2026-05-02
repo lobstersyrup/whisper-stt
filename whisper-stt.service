@@ -1,0 +1,15 @@
+[Unit]
+Description=Whisper STT Server
+After=network.target
+
+[Service]
+Type=simple
+User=%u
+WorkingDirectory=%h/Development/whisper-stt
+Environment=PATH=%h/.local/venvs/whisper/bin:%h/.local/bin:/usr/bin:/bin
+ExecStart=%h/.local/venvs/whisper/bin/python whisper_server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
